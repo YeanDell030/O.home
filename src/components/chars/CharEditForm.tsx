@@ -250,14 +250,26 @@ export function CharEditForm({ initial, onSave, onCancel, auMode, existingIds }:
         {/* 추가 탭 — 목록만, 내용은 전용 화면에서 */}
         <label className="k-label" style={{ margin: 0 }}>추가 탭 — 내용은 [편집]을 눌러 전용 화면에서 작성</label>
         {tabs.map(t => (
-          <div key={t.id} style={{ display: 'flex', gap: 8, alignItems: 'center', border: '1.5px solid var(--line)', borderRadius: 8, padding: '8px 10px' }}>
+          <div key={t.id} style={{
+            display: 'flex', gap: 8, alignItems: 'center', width: '100%', minWidth: 0,
+            overflow: 'hidden', border: '1.5px solid var(--line)', borderRadius: 8, padding: '8px 10px',
+          }}>
             <span style={{ width: 28, height: 28, borderRadius: 8, background: '#eef0f2', display: 'grid', placeItems: 'center', fontSize: 14, flexShrink: 0 }}>{t.icon}</span>
-            <b style={{ fontSize: 13, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.title || '(제목 없음)'}</b>
-            {t.subtitle && <small style={{ color: 'var(--faint)', fontSize: 10.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.subtitle}</small>}
+            {/* 긴 제목·소제목은 이 영역 안에서만 말줄임 — 글자 수와 편집/삭제 버튼은 항상 노출 */}
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', flex: '1 1 0', minWidth: 0, overflow: 'hidden' }}>
+              <b title={t.title || '(제목 없음)'} style={{
+                fontSize: 13, flex: '0 1 auto', minWidth: 0, maxWidth: '48%',
+                overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+              }}>{t.title || '(제목 없음)'}</b>
+              {t.subtitle && <small title={t.subtitle} style={{
+                color: 'var(--faint)', fontSize: 10.5, flex: '1 1 0', minWidth: 0,
+                overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+              }}>{t.subtitle}</small>}
+            </div>
             <small style={{ color: 'var(--faint)', fontSize: 10.5, flexShrink: 0 }}>{t.html ? `${t.html.length.toLocaleString()}자` : '비어 있음'}</small>
-            <button className="btn btn-dark" style={{ marginLeft: 'auto', height: 27, padding: '0 12px', fontSize: 11 }}
+            <button className="btn btn-dark" style={{ height: 27, padding: '0 12px', fontSize: 11, flexShrink: 0 }}
               onClick={() => setView(t.id)}>편집 ›</button>
-            <span className="fx" onClick={() => askDeleteTab(t.id)}>✕</span>
+            <span className="fx" style={{ flexShrink: 0 }} onClick={() => askDeleteTab(t.id)}>✕</span>
           </div>
         ))}
         <button className="btn btn-ghost" style={addBtn}
